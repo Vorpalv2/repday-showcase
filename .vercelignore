@@ -1,0 +1,14 @@
+*.PNG
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.mp4
+!public/**
+promo
+promo-video
+promo-slides
+.next
+node_modules
+.git
+.env*.local

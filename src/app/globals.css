@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: #FCFCFA;
+  --color-ink: #14171F;
+  --color-muted: #5B6370;
+  --color-cobalt: #2563EB;
+  --color-cobalt-dark: #1D4ED8;
+  --color-gold: #E8BD57;
+  --color-gold-ink: #211B0E;
+  --color-sky-card: #EBF4FF;
+  --color-butter-card: #FFF6DF;
+  --color-mint-card: #E8FAF1;
+  --color-midnight-card: #111622;
+  --color-lavender-card: #F3F2FF;
+}
+
+@layer base {
+  html {
+    background-color: #FCFCFA;
+    color: #14171F;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  body {
+    background-color: #FCFCFA;
+    color: #14171F;
+    overflow-x: clip;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #2563EB;
+    outline-offset: 3px;
+  }
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.blend-mascot {
+  mix-blend-mode: multiply;
+}
+
+.phone-bezel {
+  border-radius: 38px;
+  border: 7px solid #14171F;
+  background: #14171F;
+  overflow: hidden;
+  box-shadow: 0 28px 64px rgba(17, 22, 34, 0.18), 0 4px 12px rgba(17, 22, 34, 0.08);
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 300ms ease;
+}
+
+.phone-bezel:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 36px 76px rgba(17, 22, 34, 0.23), 0 6px 16px rgba(17, 22, 34, 0.1);
+}
+
+.phone-bezel-dark {
+  border-radius: 38px;
+  border: 7px solid #263147;
+  background: #0B0F18;
+  overflow: hidden;
+  box-shadow: 0 32px 72px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 300ms ease;
+}
+
+.phone-bezel-dark:hover {
+  transform: translateY(-4px);
+}
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.float-gentle {
+  animation: floatGentle 4.2s ease-in-out infinite;
+}
+
+/* Stacking curtain sheets:
+   - Mobile / touch: static overlapping rounded sheets with native 120Hz touch inertia (zero sticky jitter)
+   - Desktop fine-pointer: full sticky stacking curtains + GSAP scrubbed depth recession */
+[data-stack-section] {
+  position: relative;
+  isolation: isolate;
+}
+
+@media (min-width: 1024px) and (pointer: fine) {
+  [data-stack-section] {
+    position: sticky;
+    top: var(--stack-top, 0px);
+  }
+
+  [data-stack-inner] {
+    transform-origin: center top;
+    will-change: transform, opacity;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-stack-section] {
+    position: relative !important;
+    top: auto !important;
+  }
+  [data-stack-inner] {
+    will-change: auto;
+  }
+  .float-gentle {
+    animation: none;
+  }
+  .phone-bezel,
+  .phone-bezel-dark {
+    transition: none;
+  }
+  .phone-bezel:hover,
+  .phone-bezel-dark:hover {
+    transform: none;
+  }
+}
